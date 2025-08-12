@@ -1,0 +1,15 @@
+[openresty-limit]
+enabled   = true
+port      = http,https
+logpath   = /var/log/nginx/*.log
+maxretry  = 1
+findtime  = 3600
+bantime   = 2h
+chain = DOCKER-USER
+banaction = iptables-multiport
+
+# Open `/etc/fail2ban/action.d/smtp.py`, and replace
+# `smtp = smtplib.SMTP(host=smtp_host, port=smtp_port)`
+# with
+# `smtp = smtplib.SMTP_SSL(host=smtp_host, port=smtp_port)`
+action = %(action_)s smtp.py[user="sender@163.com", sender="sender@163.com", dest="receiver@163.com", password="password", host="smtp.163.com:465"]
